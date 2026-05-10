@@ -1,5 +1,5 @@
-// import { useInitSpells } from './hooks/useSpells'
-import { useSpellStore }  from './store/spellstore'
+import { useInitSpells } from './hooks/useSpells'
+import { useSpellStore }  from './store/spellStore'
  
 // ─── Wiring de exemplo ────────────────────────────────────────────────────────
 // Este arquivo mostra como conectar o CSV ao store na inicialização
@@ -7,7 +7,7 @@ import { useSpellStore }  from './store/spellstore'
  
 export default function App() {
   // 1. Carrega /public/spells.csv automaticamente ao montar
-  // useInitSpells()
+  useInitSpells()
  
   const isLoading      = useSpellStore(s => s.isLoading)
   const loadError      = useSpellStore(s => s.loadError)
@@ -20,7 +20,7 @@ export default function App() {
   if (isLoading) return <div>Carregando grimório…</div>
   if (loadError) return <div>Erro: {loadError}</div>
  
-  const filtered = getFiltered()
+  var filtered = getFiltered()
  
   return (
     <div>
