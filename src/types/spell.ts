@@ -2,7 +2,7 @@
 // Grimório Digital — Tipos base (PT-BR)
 // ============================================================
 
-export type school =
+export type School =
   | 'Abjuração'
   | 'Adivinhação'
   | 'Conjuração'
@@ -12,7 +12,7 @@ export type school =
   | 'Necromancia'
   | 'Transmutação'
 
-export type characterClass =
+export type CharacterClass =
   | 'Artífice'
   | 'Bardo'
   | 'Clérigo'
@@ -23,7 +23,7 @@ export type characterClass =
   | 'Ranger'
   | 'Bruxo'
 
-export type castingTime =
+export type CastingTime =
   | 'Ação'
   | 'Bônus'
   | 'Reação'
@@ -35,7 +35,7 @@ export type castingTime =
   | '24 horas.'
 
 /** 0 = Truque, 1–9 = níveis de magia */
-export type level = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+export type Level = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
 // ============================================================
 // Componentes de conjuração
@@ -55,23 +55,23 @@ export interface Components {
 
 export interface Spell {
   /** Slug gerado do nome: "bola-de-fogo" */
-  id: number
+  id: string
   name: string
   source: string
   page: number
   /** Texto original do level: "1º", "Truques", etc. */
   level: string
   /** Número para ordenação/filtro: 0–9 */
-  levelNumber: level
-  school: school
+  levelNumber: Level
+  school: School
   isRitual: boolean
-  castingTime: castingTime | string
+  castingTime: CastingTime | string
   rangeFeet: string
   rangeMeters: string
   duration: string
   isConcentration: boolean
   components: Components
-  classes: characterClass[]
+  classes: CharacterClass[]
   subclasses: string
   text: string
   atHigherLevels: string | null
@@ -81,7 +81,7 @@ export interface Spell {
 // Spell Slots — tabela oficial full-caster (PHB)
 // ============================================================
 
-export const SLOTS_FULL_CASTER: Record<number, Partial<Record<level, number>>> = {
+export const SLOTS_FULL_CASTER: Record<number, Partial<Record<Level, number>>> = {
   1:  { 1: 2 },
   2:  { 1: 3 },
   3:  { 1: 4, 2: 2 },
@@ -108,18 +108,18 @@ export const SLOTS_FULL_CASTER: Record<number, Partial<Record<level, number>>> =
 // Estado de slots de um personagem
 // ============================================================
 
-export interface slotsState {
+export interface SlotsState {
   total: number
   usados: number
 }
 
-export interface Charcter {
+export interface Character {
   id: string
   nome: string
-  classe: characterClass
+  classe: CharacterClass
   nivel: number
   /** Slots customizáveis por nível (preenchidos a partir de SLOTS_FULL_CASTER) */
-  slots: Partial<Record<level, slotsState>>
+  slots: Partial<Record<Level, SlotsState>>
   /** IDs de magias no grimório */
   grimorio: string[]
   /** IDs de magias preparadas hoje */
@@ -133,25 +133,25 @@ export interface Charcter {
 // ============================================================
 
 export interface SpellFilters {
-  busca: string
-  niveis: level[]
-  escolas: school[]
-  classes: characterClass[]
-  tempoConjuracao: string[]
-  apenasRitual: boolean
-  apenasConcentracao: boolean
-  apenasPreparadas: boolean
+  search: string
+  levels: Level[]
+  schools: School[]
+  classes: CharacterClass[]
+  castingTime: string[]
+  onlyRitual: boolean
+  onlyConcentration: boolean
+  onlyPrepared: boolean
 }
 
-export const FILTROS_PADRAO: SpellFilters = {
-  busca: '',
-  niveis: [],
-  escolas: [],
+export const DEFAULT_FILTERS: SpellFilters = {
+  search: '',
+  levels: [],
+  schools: [],
   classes: [],
-  tempoConjuracao: [],
-  apenasRitual: false,
-  apenasConcentracao: false,
-  apenasPreparadas: false,
+  castingTime: [],
+  onlyRitual: false,
+  onlyConcentration: false,
+  onlyPrepared: false,
 }
 
 // ============================================================
@@ -161,7 +161,7 @@ export const FILTROS_PADRAO: SpellFilters = {
 export type Visualization = 'cards' | 'lista'
 
 export interface Preferences {
-  modo: Visualization
-  ordenarPor: 'nome' | 'nivel' | 'escola' | 'tempoConjuracao'
-  direcao: 'asc' | 'desc'
+  mode: Visualization
+  sortBy: 'name' | 'level' | 'school' | 'castingTime'
+  sortDir: 'asc' | 'desc'
 }
