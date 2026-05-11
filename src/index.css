@@ -1,0 +1,29 @@
+/* 1. Basic Reset */
+* {
+  margin: 0;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+/* 2. Base Styles */
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f4f4f4;
+}
+
+/* 3. Responsive Images */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 4. Typography Starter */
+h1, h2, h3 {
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+p {
+  margin-bottom: 1rem;
+}
