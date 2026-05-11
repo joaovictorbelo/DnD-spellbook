@@ -34,6 +34,11 @@ export const LevelTag = styled(Tag)`
     color: ${(props) => props.theme.primaryText};
     font-size: ${(props) => props.theme.auxiliaryTextSize};
     font-weight: 500;
+
+    &:hover {
+        background-color: ${(props) => props.theme.darkGreyButton};
+        color: ${(props) => props.theme.primaryText};
+    }
 `;
 
 export const SchoolBadge = styled(Badge.Ribbon)`

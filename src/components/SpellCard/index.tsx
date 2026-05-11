@@ -25,7 +25,9 @@ export default function SpellCard(spell: Spell) {
         <div style={{ maxWidth: '300px' }}>
             <SchoolBadge text={spell.school} color={themeDark.schoolColors[spell.school as keyof typeof themeDark.schoolColors]} />
             <SpellCardBack color={spell.school} hoverable>
-                <LevelTag>{getLevel(spell.levelNumber)}</LevelTag>
+                <Tooltip title="Filtrar por nivel de feitiço" color="grey">
+                    <LevelTag>{getLevel(spell.levelNumber)}</LevelTag>
+                </Tooltip>
                 <CardTitle>{spell.name}</CardTitle>
                 <CardSummary>{spell.text}</CardSummary>
                 <SpellCardDetails>
