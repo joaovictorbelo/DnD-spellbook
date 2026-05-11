@@ -1,8 +1,7 @@
 import { useInitSpells } from './hooks/useSpells'
 import { useSpellStore } from './store/spellStore'
-import { ThemeProvider } from 'styled-components'
-import { themeDark } from './styles/theme'
-import { PrimaryContainer } from './styles/basicComponents'
+import { SpellCard } from './components'
+import { Flex } from 'antd'
 
 // ─── Wiring de exemplo ────────────────────────────────────────────────────────
 // Este arquivo mostra como conectar o CSV ao store na inicialização
@@ -14,37 +13,21 @@ export default function App() {
 
   const isLoading = useSpellStore(s => s.isLoading)
   const loadError = useSpellStore(s => s.loadError)
-  const allSpells = useSpellStore(s => s.allSpells)
   const getFiltered = useSpellStore(s => s.getFilteredSpells)
-  const toggleFilter = useSpellStore(s => s.toggleFilter)
-  const togglePrepared = useSpellStore(s => s.togglePrepared)
-  const preparedIds = useSpellStore(s => s.preparedIds)
 
   if (isLoading) return <div>Carregando grimório…</div>
   if (loadError) return <div>Erro: {loadError}</div>
 
-  var filtered = getFiltered()
+  var filtered = getFiltered();
 
   return (
-    <div>
-      <h1>Grimório — {allSpells.length} feitiços</h1>
-
-      {/* Exemplo: filtrar por escola */}
-      <button onClick={() => toggleFilter('schools', 'Necromancia')}>
-        Toggle Necromancia
-      </button>
-
+    <div style = {{ padding: '20px' }}>
       {/* Exemplo: listar feitiços filtrados */}
-      <ul>
+      <Flex wrap="wrap" gap="30px" style={{ marginTop: '20px', justifyContent: 'center', alignItems: 'center' }}>
         {filtered.map(spell => (
-          <li key={spell.id} >
-            <strong>{spell.name}</strong> — Lv {spell.level} {spell.school}
-            <button onClick={() => togglePrepared(spell.id)}>
-              {preparedIds.has(spell.id) ? '✓ Preparado' : 'Preparar'}
-            </button>
-          </li>
+          <SpellCard key={spell.id} {...spell} />
         ))}
-      </ul>
+      </Flex>
     </div>
   )
 }

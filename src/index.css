@@ -6,7 +6,7 @@
 
 /* 2. Base Styles */
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: "Inter", sans-serif;
   line-height: 1.5;
   color: #333;
   background-color: #f4f4f4;
