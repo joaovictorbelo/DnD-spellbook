@@ -24,7 +24,7 @@ export default function SpellCard(spell: Spell) {
     return (
         <div style={{ maxWidth: '300px' }}>
             <SchoolBadge text={spell.school} color={themeDark.schoolColors[spell.school as keyof typeof themeDark.schoolColors]} />
-            <SpellCardBack>
+            <SpellCardBack color={spell.school} hoverable>
                 <LevelTag>{getLevel(spell.levelNumber)}</LevelTag>
                 <CardTitle>{spell.name}</CardTitle>
                 <CardSummary>{spell.text}</CardSummary>

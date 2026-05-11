@@ -1,10 +1,16 @@
 import { Card, Tag, Badge, Flex } from 'antd';
 import styled from 'styled-components';
 
-export const SpellCardBack = styled(Card)`
+export const SpellCardBack = styled(Card)<{ color: string }>`
     background-color: ${(props) => props.theme.secondaryBackground};
     color: ${(props) => props.theme.primaryText};
     border: 1px solid ${(props) => props.theme.lightBorder};
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: ${(props) => props.theme.schoolColors[props.color as keyof typeof props.theme.schoolColors]};
+        box-shadow: 0 0px 10px ${(props) => props.theme.schoolColors[props.color as keyof typeof props.theme.schoolColors]}70;
+    }
 `;
 
 export const CardTitle = styled.h3`
