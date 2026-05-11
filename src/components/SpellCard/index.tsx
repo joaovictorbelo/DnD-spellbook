@@ -1,6 +1,8 @@
 import type { Spell } from '../../types/spell'
-import { SpellCardBack, CardTitle, CardSummary, LevelTag, SchoolBadge, SpellCardDetails } from './styles.ts'
+import { SpellCardBack, CardTitle, CardSummary, LevelTag, SchoolBadge, SpellCardDetails, ComponentList } from './styles.ts'
 import { themeDark } from '../../styles/theme.ts'
+import { CircleDot } from 'lucide-react';
+import { Tooltip } from 'antd';
 
 export default function SpellCard(spell: Spell) {
     const getLevel = (level: number): string => {
@@ -26,6 +28,15 @@ export default function SpellCard(spell: Spell) {
                 <LevelTag>{getLevel(spell.levelNumber)}</LevelTag>
                 <CardTitle>{spell.name}</CardTitle>
                 <CardSummary>{spell.text}</CardSummary>
+                <SpellCardDetails>
+                    {/* Additional details can be added here */}
+                    <ComponentList>{getComponents(spell.components)}</ComponentList>
+
+                    {spell.isConcentration && 
+                    <Tooltip title="Requer concentração" color="grey">
+                        <CircleDot size={12} />
+                    </Tooltip>}
+                </SpellCardDetails>
             </SpellCardBack>
         </div>
     )

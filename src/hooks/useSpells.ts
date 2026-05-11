@@ -20,9 +20,9 @@ function formatSpells(raw: any[]): Spell[] {
     duration: item.duration,
     isConcentration: item.is_concentration,
     components: {
-        verbal: "M" in item.components,
-        somatico: "S" in item.components,
-        material: "V" in item.components,
+        verbal: item.components.includes('V'),
+        somatico: item.components.includes('S'),
+        material: item.components.includes('M'),
         descricaoMaterial: item.material_components
     },
     classes: item.classes,

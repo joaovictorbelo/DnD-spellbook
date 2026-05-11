@@ -42,3 +42,11 @@ export const SpellCardDetails = styled(Flex)`
     align-items: center;
     justify-content: space-between;
 `;
+
+export const ComponentList = styled.p`
+    font-size: ${(props) => props.theme.primaryTextSize};
+    color: ${(props) => props.theme.secondaryText};
+    opacity: 0.8;
+    margin: 0;
+    align-items: center;
+`;
