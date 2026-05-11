@@ -4,7 +4,13 @@ import { themeDark } from '../../styles/theme.ts'
 import { CircleDot } from 'lucide-react';
 import { Tooltip } from 'antd';
 
-export default function SpellCard(spell: Spell) {
+interface SpellCardProps {
+    spell: Spell;
+    onLevelClick?: (level: number) => void;
+    onSpellClick?: (id: string) => void;
+}
+
+export default function SpellCard({ spell, onLevelClick, onSpellClick }: SpellCardProps) {
     const getLevel = (level: number): string => {
         if (level === 0) return 'Truque'
         return 'Nv ' + level
@@ -24,9 +30,21 @@ export default function SpellCard(spell: Spell) {
     return (
         <div style={{ maxWidth: '300px' }}>
             <SchoolBadge text={spell.school} color={themeDark.schoolColors[spell.school as keyof typeof themeDark.schoolColors]} />
-            <SpellCardBack color={spell.school} hoverable>
+            <SpellCardBack
+                onClick={() => {
+                    onSpellClick && onSpellClick(spell.id);
+                }}
+                color={spell.school} hoverable
+            >
                 <Tooltip title="Filtrar por nivel de feitiço" color="grey">
-                    <LevelTag>{getLevel(spell.levelNumber)}</LevelTag>
+                    <LevelTag 
+                        onClick={(e) => {
+                            if(e && e.stopPropagation) e.stopPropagation();
+                            onLevelClick && onLevelClick(spell.levelNumber);
+                        }}
+                    >
+                        {getLevel(spell.levelNumber)}
+                    </LevelTag>
                 </Tooltip>
                 <CardTitle>{spell.name}</CardTitle>
                 <CardSummary>{spell.text}</CardSummary>
@@ -34,10 +52,10 @@ export default function SpellCard(spell: Spell) {
                     {/* Additional details can be added here */}
                     <ComponentList>{getComponents(spell.components)}</ComponentList>
 
-                    {spell.isConcentration && 
-                    <Tooltip title="Requer concentração" color="grey">
-                        <CircleDot size={12} />
-                    </Tooltip>}
+                    {spell.isConcentration &&
+                        <Tooltip title="Requer concentração" color="grey">
+                            <CircleDot size={12} />
+                        </Tooltip>}
                 </SpellCardDetails>
             </SpellCardBack>
         </div>
